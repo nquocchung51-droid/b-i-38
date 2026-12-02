@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập T4: Chuyển đổi Dark Mode</title>
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-color: #1e293b;
+      --card-bg: #f1f5f9;
+      --btn-bg: #0f172a;
+      --btn-text: #ffffff;
+    }
+
+    /* Giao diện tối khi <body> có class="dark" */
+    body.dark {
+      --bg-color: #0f172a;
+      --text-color: #f8fafc;
+      --card-bg: #1e293b;
+      --btn-bg: #f8fafc;
+      --btn-text: #0f172a;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      padding: 28px 32px;
+      border-radius: 12px;
+      max-width: 420px;
+      width: 90%;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      transition: background-color 0.25s ease;
+    }
+
+    button {
+      margin-top: 16px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Chuyển đổi Dark Mode</h1>
+    <p id="status">Đang ở chế độ: Sáng (Light Mode)</p>
+    <button id="toggleBtn" type="button">Đổi sang Dark Mode</button>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById("toggleBtn");
+    const statusText = document.getElementById("status");
+
+    toggleBtn.addEventListener("click", () => {
+      // Thêm nếu chưa có, xóa nếu đã có class "dark" trên <body>
+      const isDark = document.body.classList.toggle("dark");
+
+      if (isDark) {
+        statusText.textContent = "Đang ở chế độ: Tối (Dark Mode)";
+        toggleBtn.textContent = "Đổi sang Light Mode";
+      } else {
+        statusText.textContent = "Đang ở chế độ: Sáng (Light Mode)";
+        toggleBtn.textContent = "Đổi sang Dark Mode";
+      }
+    });
+  </script>
+</body>
+</html>

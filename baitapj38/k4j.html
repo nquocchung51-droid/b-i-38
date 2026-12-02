@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập K4: Phân Trang Danh Sách</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .box {
+      background-color: #1e293b;
+      padding: 28px 32px;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 460px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 22px;
+    }
+
+    .page-info {
+      color: #94a3b8;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: #0f172a;
+    }
+
+    li {
+      padding: 10px 14px;
+      border-bottom: 1px solid #1e293b;
+      font-size: 15px;
+    }
+
+    li:last-child {
+      border-bottom: none;
+    }
+
+    .pagination {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .page-btn {
+      padding: 8px 14px;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .page-btn:hover {
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+
+    .page-btn.active {
+      background-color: #38bdf8;
+      color: #0f172a;
+      border-color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Phân trang danh sách (50 mục)</h1>
+    <div id="pageInfo" class="page-info"></div>
+    <ul id="itemList"></ul>
+    <div id="pagination" class="pagination"></div>
+  </div>
+
+  <script>
+    // Tạo danh sách 50 mục
+    const items = Array.from({ length: 50 }, (_, index) => `Mục số ${index + 1}`);
+    const itemsPerPage = 10;
+    const totalPages = Math.ceil(items.length / itemsPerPage);
+    let currentPage = 1;
+
+    const itemListEl = document.getElementById("itemList");
+    const paginationEl = document.getElementById("pagination");
+    const pageInfoEl = document.getElementById("pageInfo");
+
+    function renderItems(page) {
+      const startIndex = (page - 1) * itemsPerPage;
+      const endIndex = startIndex + itemsPerPage;
+      const pageItems = items.slice(startIndex, endIndex);
+
+      itemListEl.innerHTML = pageItems
+        .map((item) => `<li>${item}</li>`)
+        .join("");
+
+      pageInfoEl.textContent = `Trang ${page} / ${totalPages} (Hiển thị mục ${startIndex + 1} - ${Math.min(endIndex, items.length)} trong tổng số ${items.length})`;
+    }
+
+    function renderPagination() {
+      paginationEl.innerHTML = "";
+
+      for (let page = 1; page <= totalPages; page++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "page-btn" + (page === currentPage ? " active" : "");
+        btn.textContent = page;
+
+        btn.addEventListener("click", () => {
+          currentPage = page;
+          renderItems(currentPage);
+          renderPagination();
+        });
+
+        paginationEl.appendChild(btn);
+      }
+    }
+
+    // Khởi tạo hiển thị trang 1
+    renderItems(currentPage);
+    renderPagination();
+  </script>
+</body>
+</html>

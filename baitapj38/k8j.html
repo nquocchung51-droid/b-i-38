@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập K8: Tính Chỉ Số BMI và Phân Loại</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .box {
+      background-color: #1e293b;
+      padding: 28px 32px;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 22px;
+    }
+
+    .form-group {
+      margin-top: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-size: 15px;
+    }
+
+    button {
+      margin-top: 18px;
+      width: 100%;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 8px;
+      background-color: #38bdf8;
+      color: #0f172a;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.92;
+    }
+
+    .result {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 10px;
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      min-height: 54px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Tính Chỉ Số BMI</h1>
+
+    <div class="form-group">
+      <label for="weightInput">Cân nặng (kg)</label>
+      <input id="weightInput" type="text" inputmode="decimal" placeholder="Ví dụ: 67" />
+    </div>
+
+    <div class="form-group">
+      <label for="heightInput">Chiều cao (m)</label>
+      <input id="heightInput" type="text" inputmode="decimal" placeholder="Ví dụ: 1.57 hoặc 1,57" />
+    </div>
+
+    <button id="calcBtn" type="button">Tính BMI</button>
+
+    <div id="result" class="result">Nhập cân nặng và chiều cao rồi bấm "Tính BMI".</div>
+  </div>
+
+  <script>
+    const weightInput = document.getElementById("weightInput");
+    const heightInput = document.getElementById("heightInput");
+    const calcBtn = document.getElementById("calcBtn");
+    const resultEl = document.getElementById("result");
+
+    function parseNumberInput(value) {
+      const cleaned = value.trim().replace(",", ".");
+      if (cleaned === "") return NaN;
+      return Number(cleaned);
+    }
+
+    function calculateBMI(weight, height) {
+      return weight / (height * height);
+    }
+
+    function classifyBMI(bmi) {
+      if (bmi < 18.5) {
+        return { label: "Thiếu cân", color: "#fbbf24" };
+      } else if (bmi < 25) {
+        return { label: "Bình thường", color: "#4ade80" };
+      } else {
+        return { label: "Thừa cân", color: "#f87171" };
+      }
+    }
+
+    function handleCalculate() {
+      const weight = parseNumberInput(weightInput.value);
+      const height = parseNumberInput(heightInput.value);
+
+      if (isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0) {
+        resultEl.innerHTML = `<span style="color: #f87171;">Vui lòng nhập cân nặng (kg) và chiều cao (m) hợp lệ lớn hơn 0.</span>`;
+        return;
+      }
+
+      const bmi = calculateBMI(weight, height);
+      const { label, color } = classifyBMI(bmi);
+
+      resultEl.innerHTML = `
+        <div>Chỉ số BMI: <strong>${bmi.toFixed(2)}</strong></div>
+        <div>Phân loại: <strong style="color: ${color};">${label}</strong></div>
+      `;
+    }
+
+    calcBtn.addEventListener("click", handleCalculate);
+
+    [weightInput, heightInput].forEach((input) => {
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          handleCalculate();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

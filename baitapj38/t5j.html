@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập T5: Đồng hồ đếm ngược</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .box {
+      background-color: #1e293b;
+      padding: 32px 40px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      min-width: 280px;
+    }
+
+    .timer {
+      font-size: 56px;
+      font-weight: bold;
+      margin: 16px 0;
+      color: #38bdf8;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      background-color: #38bdf8;
+      color: #0f172a;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    button.reset {
+      background-color: #475569;
+      color: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Đồng hồ đếm ngược</h1>
+    <div id="timer" class="timer">10</div>
+    <p id="message">Nhấn Bắt đầu để đếm ngược</p>
+    <div class="actions">
+      <button id="startBtn" type="button">Bắt đầu</button>
+      <button id="resetBtn" class="reset" type="button">Đặt lại</button>
+    </div>
+  </div>
+
+  <script>
+    const timerEl = document.getElementById("timer");
+    const messageEl = document.getElementById("message");
+    const startBtn = document.getElementById("startBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    let intervalId = null;
+    let timeLeft = 10;
+
+    function startCountdown() {
+      // Tránh tạo nhiều interval chồng lên nhau nếu bấm nhiều lần
+      if (intervalId !== null) return;
+
+      startBtn.disabled = true;
+      messageEl.textContent = "Đang đếm ngược...";
+      timerEl.textContent = timeLeft;
+
+      intervalId = setInterval(() => {
+        if (timeLeft > 0) {
+          timeLeft--;
+          timerEl.textContent = timeLeft;
+        }
+
+        if (timeLeft === 0) {
+          clearInterval(intervalId);
+          intervalId = null;
+          messageEl.textContent = "Hết giờ!";
+          startBtn.disabled = false;
+        }
+      }, 1000);
+    }
+
+    function resetCountdown() {
+      clearInterval(intervalId);
+      intervalId = null;
+      timeLeft = 10;
+      timerEl.textContent = timeLeft;
+      messageEl.textContent = "Nhấn Bắt đầu để đếm ngược";
+      startBtn.disabled = false;
+    }
+
+    startBtn.addEventListener("click", startCountdown);
+    resetBtn.addEventListener("click", resetCountdown);
+  </script>
+</body>
+</html>

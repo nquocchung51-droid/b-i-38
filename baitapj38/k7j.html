@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập K7: Hiệu Ứng Parallax Scrolling</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+    }
+
+    .parallax-hero {
+      position: relative;
+      height: 85vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* Lớp ảnh nền sẽ di chuyển chậm hơn nội dung */
+    .parallax-bg {
+      position: absolute;
+      inset: -20% 0;
+      background-image: url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+      z-index: 1;
+    }
+
+    /* Lớp phủ tối giúp chữ dễ đọc */
+    .parallax-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      padding: 24px 32px;
+      border-radius: 14px;
+      background-color: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      max-width: 600px;
+    }
+
+    .hero-content h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+    }
+
+    .hero-content p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 16px;
+    }
+
+    .content-section {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 64px 24px;
+      line-height: 1.8;
+    }
+
+    .content-section h2 {
+      font-size: 24px;
+      margin-top: 0;
+      color: #38bdf8;
+    }
+
+    .content-section p {
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header class="parallax-hero">
+    <div id="parallaxBg" class="parallax-bg"></div>
+    <div class="hero-content">
+      <h1>Hiệu Ứng Parallax Scrolling</h1>
+      <p>Cuộn trang xuống để thấy ảnh nền chuyển động với tốc độ khác nội dung</p>
+    </div>
+  </header>
+
+  <main class="content-section">
+    <h2>Nội dung trang</h2>
+    <p>
+      Khi bạn cuộn chuột, lớp ảnh nền (<code>.parallax-bg</code>) được dịch chuyển theo trục Y
+      với hệ số tốc độ nhỏ hơn tốc độ cuộn bình thường (ví dụ

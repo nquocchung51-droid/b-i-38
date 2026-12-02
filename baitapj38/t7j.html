@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập T7: Tính tổng mảng</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .box {
+      background-color: #1e293b;
+      padding: 28px 32px;
+      border-radius: 14px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 22px;
+    }
+
+    .array-info {
+      color: #94a3b8;
+      font-size: 15px;
+    }
+
+    .result {
+      margin-top: 16px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Tính tổng mảng</h1>
+    <p id="arrayDisplay" class="array-info"></p>
+    <p id="sumResult" class="result"></p>
+  </div>
+
+  <script>
+    const numbers = [1, 5, 10, 2];
+
+    // Cách 1: Dùng vòng lặp for
+    let total = 0;
+    for (let i = 0; i < numbers.length; i++) {
+      total += numbers[i];
+    }
+
+    // Cách 2 (tương đương): const total = numbers.reduce((acc, cur) => acc + cur, 0);
+
+    document.getElementById("arrayDisplay").textContent =
+      "Mảng: [" + numbers.join(", ") + "]";
+    document.getElementById("sumResult").textContent =
+      "Tổng các phần tử: " + total;
+  </script>
+</body>
+</html>
